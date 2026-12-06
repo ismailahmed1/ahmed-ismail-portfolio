@@ -77,3 +77,52 @@ emailLink.addEventListener('click', (e) => {
         .then(() => toast(`Copied ${emailLink.dataset.email}`))
         .catch(() => { window.location.href = emailLink.href; });
 });
+
+/* ---------- Reveal sections and count up stats as they scroll in ---------- */
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+const statEls = document.querySelectorAll('.stats b');
+
+/* Count in hard steps, like an XP counter. Keeps the original text as the end state. */
+function countUp(el) {
+    const final = el.textContent;
+    const m = final.match(/^([\d.,]+)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[1].replace(/,/g, ''));
+    const decimals = (m[1].split('.')[1] || '').length;
+    const grouped = m[1].includes(',');
+    const steps = 18;
+    let i = 0;
+    const tick = setInterval(() => {
+        i += 1;
+        const v = (target * i) / steps;
+        const shown = grouped
+            ? Math.round(v).toLocaleString('en-US')
+            : v.toFixed(decimals);
+        el.textContent = i >= steps ? final : shown + m[2];
+        if (i >= steps) clearInterval(tick);
+    }, 45);
+}
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+
+    const statIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            countUp(entry.target);
+            statIo.unobserve(entry.target);
+        });
+    }, { threshold: 0.6 });
+    statEls.forEach((el) => statIo.observe(el));
+} else {
+    revealEls.forEach((el) => el.classList.add('in'));
+}

@@ -46,6 +46,13 @@
 
     --hero-text: #ffffff;
     --hero-outline: #1d2340;
+
+    /* Ore blocks set into the walls beside each section, rarer the deeper you dig */
+    --ore-coal: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%2377727d%22/%3E%3Crect x=%220%22 y=%220%22 width=%223%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%225%22 y=%221%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%222%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%226%22 y=%226%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%223%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%227%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%220%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%232a262e%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%232a262e%22/%3E%3Crect x=%225%22 y=%224%22 width=%222%22 height=%221%22 fill=%22%232a262e%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%232a262e%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%232a262e%22/%3E%3Crect x=%224%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%232a262e%22/%3E%3Crect x=%221%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%234a4550%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%234a4550%22/%3E%3Crect x=%225%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%234a4550%22/%3E%3C/svg%3E");
+    --ore-copper: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%2377727d%22/%3E%3Crect x=%220%22 y=%220%22 width=%223%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%225%22 y=%221%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%222%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%226%22 y=%226%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%223%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%227%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%220%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%23c9733d%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23c9733d%22/%3E%3Crect x=%225%22 y=%224%22 width=%222%22 height=%221%22 fill=%22%23c9733d%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23c9733d%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23c9733d%22/%3E%3Crect x=%224%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%23c9733d%22/%3E%3Crect x=%221%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23e8a06a%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23e8a06a%22/%3E%3Crect x=%225%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23e8a06a%22/%3E%3C/svg%3E");
+    --ore-iron: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%2377727d%22/%3E%3Crect x=%220%22 y=%220%22 width=%223%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%225%22 y=%221%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%222%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%226%22 y=%226%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%223%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%227%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%220%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%23d6b89a%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23d6b89a%22/%3E%3Crect x=%225%22 y=%224%22 width=%222%22 height=%221%22 fill=%22%23d6b89a%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23d6b89a%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23d6b89a%22/%3E%3Crect x=%224%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%23d6b89a%22/%3E%3Crect x=%221%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23efdcc6%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23efdcc6%22/%3E%3Crect x=%225%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23efdcc6%22/%3E%3C/svg%3E");
+    --ore-gold: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%2377727d%22/%3E%3Crect x=%220%22 y=%220%22 width=%223%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%225%22 y=%221%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%222%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%226%22 y=%226%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%223%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%227%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%220%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%23f2c14e%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23f2c14e%22/%3E%3Crect x=%225%22 y=%224%22 width=%222%22 height=%221%22 fill=%22%23f2c14e%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23f2c14e%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23f2c14e%22/%3E%3Crect x=%224%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%23f2c14e%22/%3E%3Crect x=%221%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23fff0a8%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23fff0a8%22/%3E%3Crect x=%225%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23fff0a8%22/%3E%3C/svg%3E");
+    --ore-diamond: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%2377727d%22/%3E%3Crect x=%220%22 y=%220%22 width=%223%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%225%22 y=%221%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%222%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%226%22 y=%226%22 width=%222%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%238b8692%22/%3E%3Crect x=%223%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%227%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%220%22 y=%225%22 width=%222%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235f5a66%22/%3E%3Crect x=%221%22 y=%222%22 width=%222%22 height=%221%22 fill=%22%234fd6dc%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%234fd6dc%22/%3E%3Crect x=%225%22 y=%224%22 width=%222%22 height=%221%22 fill=%22%234fd6dc%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%234fd6dc%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%234fd6dc%22/%3E%3Crect x=%224%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%234fd6dc%22/%3E%3Crect x=%221%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%23b8f6f8%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%23b8f6f8%22/%3E%3Crect x=%225%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%23b8f6f8%22/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] {
@@ -775,6 +782,152 @@ h3 {
     .edu { grid-template-columns: 1fr; }
 }
 
+/* ---------- Hero character ---------- */
+
+.ch-hair   { fill: #2a1a12; }
+.ch-skin   { fill: #c68a5e; }
+.ch-eye    { fill: #1a1208; }
+.ch-top    { fill: #3563b8; }
+.ch-top-lo { fill: #284c8f; }
+.ch-legs   { fill: #3a3340; }
+.ch-shoe   { fill: #1d1a20; }
+.ch-pick   { fill: #9aa3ad; }
+.ch-handle { fill: #8b5a2b; }
+
+/* Idle bob: one pixel up and down, in hard steps */
+.hero-char {
+    animation: bob 1.4s steps(1) infinite;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-1px); }
+}
+
+[data-theme="dark"] .hero-char { filter: brightness(0.72) saturate(0.85); }
+
+/* ---------- Depth markers ---------- */
+
+.panel > h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.depth {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ore blocks beside each panel (wide screens only) ---------- */
+
+.panel { position: relative; }
+
+#about      { --ore: var(--ore-coal); }
+#experience { --ore: var(--ore-copper); }
+#skills     { --ore: var(--ore-iron); }
+#projects   { --ore: var(--ore-gold); }
+#education  { --ore: var(--ore-diamond); }
+
+@media (min-width: 1180px) {
+    .panel::before,
+    .panel::after {
+        content: "";
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        background: var(--ore) center / 100% 100%;
+        image-rendering: pixelated;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+    }
+
+    .panel::before { left: -112px; top: 2.5rem; }
+    .panel::after  { right: -136px; bottom: 3rem; width: 36px; height: 36px; }
+
+    [data-theme="dark"] .panel::before,
+    [data-theme="dark"] .panel::after { filter: brightness(0.55); }
+}
+
+/* ---------- Experience hook line ---------- */
+
+.job-hook {
+    grid-column: 1 / -1;
+    font-size: 0.88rem;
+    color: var(--text);
+}
+
+.job details[open] .job-hook { display: none; }
+
+/* ---------- Project thumbnails ---------- */
+
+.item-thumb {
+    display: block;
+    margin-bottom: 0.85rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--panel-lo);
+    box-shadow: 0 0 0 3px var(--edge);
+    margin-top: 3px;
+}
+
+.item-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s steps(3), filter 0.2s steps(3);
+}
+
+.item:hover .item-thumb img { transform: scale(1.04); }
+
+[data-theme="dark"] .item-thumb img { filter: brightness(0.85); }
+[data-theme="dark"] .item:hover .item-thumb img { filter: none; }
+
+/* ---------- Reveal on scroll (only with JS) ---------- */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.32s steps(4), transform 0.32s steps(4);
+}
+
+.js .reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Footer bedrock ---------- */
+
+.bedrock {
+    position: relative;
+    border-top: 0;
+    padding-top: 3.25rem;
+}
+
+.bedrock-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 24px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23232027'/%3E%3Crect x='0' y='0' width='3' height='2' fill='%23111013'/%3E%3Crect x='5' y='1' width='3' height='2' fill='%2337333c'/%3E%3Crect x='1' y='4' width='2' height='2' fill='%2337333c'/%3E%3Crect x='4' y='5' width='3' height='3' fill='%23111013'/%3E%3Crect x='0' y='7' width='2' height='1' fill='%23111013'/%3E%3C/svg%3E")
+        0 0 / 24px 24px repeat-x;
+    image-rendering: pixelated;
+}
+
+/* ---------- Touch: the number keys do nothing ---------- */
+
+@media (hover: none) {
+    .hotbar kbd { display: none; }
+    .hotbar a { padding-left: 0.85rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -786,4 +939,6 @@ h3 {
     .cloud.c1 { transform: translateX(12vw); }
     .cloud.c2 { transform: translateX(58vw); }
     .cloud.c3 { transform: translateX(40vw); }
+
+    .js .reveal { opacity: 1; transform: none; }
 }
