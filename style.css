@@ -921,7 +921,6 @@ h3 {
 .cr.ft { transform: translate(-50%, -100%); }
 .cr .sp { display: block; width: calc(var(--w) * var(--px)); height: auto; overflow: visible; }
 
-.miner-ug { transform: scaleX(-1); }
 
 .slime .sp, .cr.ft > .slime { animation: hop 2.4s steps(1) infinite; animation-delay: var(--d); }
 @keyframes hop {
@@ -1385,6 +1384,32 @@ h3 {
     -webkit-mask-image: linear-gradient(#000 55%, transparent 88%);
     mask-image: linear-gradient(#000 55%, transparent 88%);
     pointer-events: none;
+}
+
+/* A pet cat asleep on the right treehouse porch: slow breathing, drifting z's */
+.pc-fur    { fill: #e8913a; }
+.pc-dk     { fill: #c46e28; }
+.pc-stripe { fill: #b25c1e; }
+.pc-white  { fill: #f6ecdc; }
+.pc-pink   { fill: #e896a0; }
+.pc-line   { fill: #341e14; }
+[data-theme="dark"] .pc-fur    { fill: #a8642a; }
+[data-theme="dark"] .pc-dk     { fill: #85491c; }
+[data-theme="dark"] .pc-stripe { fill: #7a4218; }
+[data-theme="dark"] .pc-white  { fill: #b4aaa0; }
+[data-theme="dark"] .pc-pink   { fill: #a8686e; }
+[data-theme="dark"] .pc-line   { fill: #1c100a; }
+.pc-body { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.2s steps(1) infinite; }
+@keyframes breathe { 50% { transform: scaleY(1.06); } }
+.pc-z { fill: #f3e8cf; opacity: 0; animation: snooze 4.5s steps(9) infinite; }
+.pc-z.z1 { animation-delay: -1.5s; }
+.pc-z.z2 { animation-delay: -3s; }
+[data-theme="dark"] .pc-z { fill: #cfd8ff; }
+@keyframes snooze {
+    0%   { transform: translate(0, 0);    opacity: 0; }
+    15%  { opacity: 1; }
+    80%  { opacity: 0.8; }
+    100% { transform: translate(3px, -6px); opacity: 0; }
 }
 
 /* Birds: day only, flapping in two frames while they drift with the clouds */
