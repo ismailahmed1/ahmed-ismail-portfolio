@@ -12,7 +12,9 @@
     --star: #ffffff;
 
     --t-far: #8cbfa4;
+    --t-far-hi: #a6d3b9;
     --t-near: #5a9e61;
+    --t-near-hi: #72b676;
     --grass: #67b847;
     --grass-dark: #4d9637;
     --dirt: #8b5a3c;
@@ -62,7 +64,9 @@
     --cloud-shade: #2d365c;
 
     --t-far: #1f2c4b;
+    --t-far-hi: #2b3b62;
     --t-near: #1a3640;
+    --t-near-hi: #244955;
     --grass: #2f7040;
     --grass-dark: #245633;
     --dirt: #4a2f22;
@@ -172,6 +176,7 @@ a:hover {
 .btn,
 .hotbar,
 .item,
+.currently,
 .toast {
     --b: var(--px);
     box-shadow:
@@ -374,12 +379,16 @@ h1 {
     left: 0;
     bottom: 0;
     width: 100%;
-    height: clamp(180px, 34vh, 300px);
+    /* The art is cropped to the page width. Keep at least ~75 of its 100 units
+       visible so the far hills never get their tops sliced flat on wide screens. */
+    height: min(max(clamp(180px, 34vh, 300px), 23.5vw), 62vh);
     z-index: -1;
 }
 
 .t-far       { fill: var(--t-far); }
 .t-near      { fill: var(--t-near); }
+.t-far-hi    { fill: var(--t-far-hi); }
+.t-near-hi   { fill: var(--t-near-hi); }
 .t-grass     { fill: var(--grass); }
 .t-grass-dark{ fill: var(--grass-dark); }
 .t-dirt      { fill: var(--dirt); }
@@ -819,17 +828,34 @@ h3 {
 .ch-pick   { fill: #9aa3ad; }
 .ch-handle { fill: #8b5a2b; }
 
-/* Idle bob: one pixel up and down, in hard steps */
-.hero-char {
-    animation: bob 1.4s steps(1) infinite;
+.ch-chip   { fill: var(--gold); }
+
+/* The character stands on the "What I'm up to" panel and mines it:
+   two frames, pickaxe up then down, swapped in hard steps */
+.miner {
+    position: absolute;
+    left: 1.25rem;
+    bottom: calc(100% + 3px);
+    width: 64px;
+    height: 56px;
+    image-rendering: pixelated;
+    pointer-events: none;
 }
 
-@keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-1px); }
+.miner-up   { animation: swing-up 0.9s steps(1) infinite; }
+.miner-down { opacity: 0; animation: swing-down 0.9s steps(1) infinite; }
+
+@keyframes swing-up {
+    0%, 55%   { opacity: 1; }
+    56%, 100% { opacity: 0; }
 }
 
-[data-theme="dark"] .hero-char { filter: brightness(0.72) saturate(0.85); }
+@keyframes swing-down {
+    0%, 55%   { opacity: 0; }
+    56%, 100% { opacity: 1; }
+}
+
+[data-theme="dark"] .miner { filter: brightness(0.85) saturate(0.9); }
 
 /* ---------- Depth markers ---------- */
 
@@ -953,6 +979,152 @@ h3 {
     .hotbar a { padding-left: 0.85rem; }
 }
 
+/* ---------- Currently (hero status panel) ---------- */
+
+.currently {
+    --b: 3px;
+    --hi: var(--panel-hi);
+    --lo: var(--panel-lo);
+    position: relative;
+    max-width: 22rem;
+    margin: 5.25rem 3px 0;
+    padding: 0.85rem 1rem 0.9rem;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-shadow: none;
+}
+
+.currently h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.currently ul { list-style: none; }
+
+.currently li {
+    position: relative;
+    padding-left: 0.95rem;
+}
+
+.currently li + li { margin-top: 0.3rem; }
+
+.currently li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+}
+
+/* "Online" light, blinking in hard steps */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #4cc94a;
+    box-shadow: 0 0 0 2px color-mix(in srgb, #4cc94a 30%, transparent);
+    animation: blink 1.6s steps(1) infinite;
+}
+
+@keyframes blink {
+    0%, 70% { opacity: 1; }
+    71%, 100% { opacity: 0.35; }
+}
+
+/* Wide screens: in the open sky right of the name, under the sun */
+@media (min-width: 1200px) {
+    .currently {
+        position: absolute;
+        top: clamp(11rem, 26vh, 14rem);
+        right: clamp(1.25rem, 7vw, 6rem);
+        width: 22rem;
+        margin: 0;
+    }
+}
+
+/* ---------- Scenery: cabin, campfire, birds ---------- */
+
+/* Cabin */
+.cb-roof     { fill: #b5442e; }
+.cb-roof-lo  { fill: #8e3322; }
+.cb-chimney  { fill: #7d7884; }
+.cb-wall     { fill: #a0683f; }
+.cb-wall-lo  { fill: #7a4b2a; }
+.cb-door     { fill: #5a3820; }
+.cb-knob     { fill: #f2c14e; }
+.cb-window   { fill: #3d5a80; }
+
+[data-theme="dark"] .cb-roof    { fill: #6e2a1f; }
+[data-theme="dark"] .cb-roof-lo { fill: #521f17; }
+[data-theme="dark"] .cb-chimney { fill: #45414c; }
+[data-theme="dark"] .cb-wall    { fill: #5a3a24; }
+[data-theme="dark"] .cb-wall-lo { fill: #452c1b; }
+[data-theme="dark"] .cb-door    { fill: #2e1d11; }
+/* Lamp on inside at night */
+[data-theme="dark"] .cb-window  { fill: #ffcf5a; filter: drop-shadow(0 0 1.5px #ffb347); }
+
+/* Chimney smoke: puffs rise and fade, one after another */
+.smoke {
+    fill: #e8eef4;
+    opacity: 0;
+    animation: smoke 3.6s steps(6) infinite;
+}
+.smoke-2 { animation-delay: -1.2s; }
+.smoke-3 { animation-delay: -2.4s; }
+[data-theme="dark"] .smoke { fill: #8f95ad; }
+
+@keyframes smoke {
+    0%   { opacity: 0.85; transform: translate(0, 0); }
+    100% { opacity: 0;    transform: translate(3px, -9px); }
+}
+
+/* Campfire */
+.fire-y    { fill: #ffd34a; }
+.fire-o    { fill: #f08a24; }
+.fire-core { fill: #fff3b0; }
+.log       { fill: #6e4430; }
+.log-lo    { fill: #8b5a3c; }
+
+.fire-a { animation: swing-up 0.5s steps(1) infinite; }
+.fire-b { opacity: 0; animation: swing-down 0.5s steps(1) infinite; }
+
+.fire-glow { fill: #ffb347; opacity: 0; }
+.glow-outer { opacity: 0.1; }
+.glow-mid   { opacity: 0.14; }
+.glow-inner { opacity: 0.2; }
+[data-theme="dark"] .fire-glow { opacity: 1; animation: glow 1s steps(2) infinite; }
+
+@keyframes glow {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.75; }
+}
+
+/* Birds: day only, flapping in two frames while they drift with the clouds */
+.bird {
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 12px;
+    image-rendering: pixelated;
+    animation: drift linear infinite;
+}
+.bird.b1 { top: 22%; animation-duration: 70s;  animation-delay: -20s; }
+.bird.b2 { top: 25%; width: 16px; height: 10px; animation-duration: 74s; animation-delay: -23s; }
+.bird.b3 { top: 19%; width: 14px; height: 8px;  animation-duration: 78s; animation-delay: -18s; }
+
+.b-ink { fill: #2d3a55; }
+.wing-up { animation: swing-up 0.6s steps(1) infinite; }
+.wing-dn { opacity: 0; animation: swing-down 0.6s steps(1) infinite; }
+.bird.b2 .wing-up, .bird.b2 .wing-dn { animation-delay: -0.3s; }
+
+[data-theme="dark"] .bird { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -966,4 +1138,9 @@ h3 {
     .cloud.c3 { transform: translateX(40vw); }
 
     .js .reveal { opacity: 1; transform: none; }
+
+    .bird.b1 { transform: translateX(30vw); }
+    .bird.b2 { transform: translateX(33vw); }
+    .bird.b3 { transform: translateX(27vw); }
+    .smoke-1 { opacity: 0.6; }
 }
