@@ -199,7 +199,10 @@ a:hover {
 
 .surface {
     position: relative;
-    min-height: max(480px, min(82vh, 720px));
+    /* Fill the screen so the first view is all surface: only the hotbar and a
+       sliver of dirt peek in at the bottom, and the caves are found by scrolling. */
+    min-height: max(480px, calc(100vh - 130px));
+    min-height: max(480px, calc(100svh - 130px));
     display: flex;
     flex-direction: column;
     background: linear-gradient(var(--sky-top), var(--sky-bottom) 85%);
@@ -305,8 +308,7 @@ h1 {
         6px 7px 0 rgba(0, 0, 0, 0.25);
 }
 
-.tagline,
-.now {
+.tagline {
     max-width: 34rem;
     font-weight: 500;
     text-shadow: 2px 2px 0 var(--hero-outline);
@@ -315,14 +317,6 @@ h1 {
 .tagline {
     margin-top: 1.1rem;
     font-size: clamp(1.05rem, 2.4vw, 1.25rem);
-}
-
-.now {
-    margin-top: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.95rem;
 }
 
 .badge {
@@ -394,6 +388,12 @@ h1 {
 .t-dirt      { fill: var(--dirt); }
 .t-dirt-dark { fill: var(--dirt-dark); }
 .t-dirt-hi   { fill: var(--dirt-hi); }
+.t-dirt-lo   { fill: #613a25; }
+.t-pebble    { fill: #807a7c; }
+.t-pebble-hi { fill: #aca6a6; }
+[data-theme="dark"] .t-dirt-lo   { fill: #301e16; }
+[data-theme="dark"] .t-pebble    { fill: #403d44; }
+[data-theme="dark"] .t-pebble-hi { fill: #5a565e; }
 .t-trunk     { fill: var(--trunk); }
 .t-leaf      { fill: var(--leaf); }
 .t-leaf-dark { fill: var(--leaf-dark); }
@@ -411,7 +411,8 @@ h1 {
     gap: 4px;
     width: max-content;
     max-width: calc(100% - 32px);
-    margin: -1.5rem auto 0;
+    /* straddles the hero/underground seam without taking up any height */
+    margin: -1.5rem auto calc(1.5rem - 52px);
     padding: 6px;
     background: var(--panel);
     overflow-x: auto;
@@ -460,10 +461,31 @@ h1 {
  * on top as translucent pixels so one tile works for both themes.
  */
 .underground {
+    position: relative;
     padding: 3.5rem 1rem 5rem;
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cg fill='%23000' fill-opacity='.13'%3E%3Crect x='2' y='1' width='2' height='1'/%3E%3Crect x='9' y='3' width='1' height='1'/%3E%3Crect x='13' y='2' width='2' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='11' y='8' width='2' height='1'/%3E%3Crect x='1' y='10' width='1' height='1'/%3E%3Crect x='7' y='11' width='2' height='1'/%3E%3Crect x='14' y='12' width='1' height='1'/%3E%3Crect x='3' y='14' width='2' height='1'/%3E%3Crect x='10' y='14' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.05'%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='0' y='5' width='2' height='1'/%3E%3Crect x='13' y='6' width='1' height='1'/%3E%3Crect x='4' y='9' width='1' height='1'/%3E%3Crect x='12' y='11' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px,
-        linear-gradient(var(--dirt) 0, var(--dirt) 18%, var(--stone) 62%, var(--deep));
+    /* A lit pixel-art cave world, 480 art pixels wide. Each art pixel is a whole
+       number of screen pixels (at least 4) and the image always spans the full
+       width. The top image fades in over the surface dirt; the lava image is
+       pinned to the bottom and fades in at its top so the two can overlap. */
+    --px: 4px;
+    --band: url("assets/underground-band-day.png");
+    background-color: #020102;
+    background-image:
+        url("assets/underground-bottom.png"),
+        var(--band),
+        url("assets/underground-top.png");
+    background-position: center bottom, center top, center top;
+    background-repeat: no-repeat;
+    background-size: max(480 * var(--px), 100%) auto, max(480 * var(--px), 100%) auto, max(480 * var(--px), 100%) auto;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* The band where surface dirt shades into the caves matches each theme's dirt */
+[data-theme="dark"] .underground { --band: url("assets/underground-band-night.png"); }
+
+@supports (width: round(up, 1px, 1px)) {
+    .underground { --px: max(4px, round(up, 100vw / 480, 1px)); }
 }
 
 .panel {
@@ -790,7 +812,7 @@ h3 {
 @media (max-width: 640px) {
     :root { --px: 3px; }
 
-    .surface { min-height: 0; }
+    .surface { min-height: calc(100svh - 130px); }
 
     .hero { padding: 5.5rem 1rem 11rem; }
 
@@ -874,34 +896,169 @@ h3 {
     font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Ore blocks beside each panel (wide screens only) ---------- */
+.panel { position: relative; z-index: 1; }
 
-.panel { position: relative; }
 
-#about      { --ore: var(--ore-coal); }
-#experience { --ore: var(--ore-copper); }
-#skills     { --ore: var(--ore-iron); }
-#projects   { --ore: var(--ore-gold); }
-#education  { --ore: var(--ore-diamond); }
+/* ---------- Underground world ---------- */
 
-@media (min-width: 1180px) {
-    .panel::before,
-    .panel::after {
-        content: "";
-        position: absolute;
-        width: 48px;
-        height: 48px;
-        background: var(--ore) center / 100% 100%;
-        image-rendering: pixelated;
-        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25);
-        pointer-events: none;
-    }
 
-    .panel::before { left: -112px; top: 2.5rem; }
-    .panel::after  { right: -136px; bottom: 3rem; width: 36px; height: 36px; }
+/* ---------- Underground life ---------- */
 
-    [data-theme="dark"] .panel::before,
-    [data-theme="dark"] .panel::after { filter: brightness(0.55); }
+/* Sprites sit on the world's art-pixel grid: x from the centre, y from the top
+   (or from the bottom for the lava image). */
+.critters {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.cr {
+    position: absolute;
+    left: calc(50% + (var(--x) - 240) * var(--px));
+    top: calc(var(--y) * var(--px));
+}
+.cr.lo { top: auto; bottom: calc((1000 - var(--y)) * var(--px)); }
+.cr.ft { transform: translate(-50%, -100%); }
+.cr .sp { display: block; width: calc(var(--w) * var(--px)); height: auto; overflow: visible; }
+
+.miner-ug { transform: scaleX(-1); }
+
+.slime .sp, .cr.ft > .slime { animation: hop 2.4s steps(1) infinite; animation-delay: var(--d); }
+@keyframes hop {
+    0%, 60%  { transform: translateY(0) scale(1, 1); }
+    64%      { transform: translateY(0) scale(1.15, 0.8); transform-origin: bottom; }
+    70%      { transform: translateY(calc(var(--px) * -5)) scale(0.9, 1.1); }
+    78%      { transform: translateY(calc(var(--px) * -7)) scale(1, 1); }
+    86%      { transform: translateY(calc(var(--px) * -3)); }
+    92%      { transform: translateY(0) scale(1.1, 0.88); }
+    100%     { transform: translateY(0) scale(1, 1); }
+}
+.slime { transform-origin: 50% 100%; }
+
+.fly { animation: fly 9s steps(36) infinite; animation-delay: var(--d); }
+.fly.b2 { animation-duration: 11s; }
+.fly.b3 { animation-duration: 7s; animation-direction: reverse; }
+.fly.b4 { animation-duration: 13s; }
+.fly .wing-up { animation-duration: 0.3s; }
+.fly .wing-dn { animation-duration: 0.3s; }
+@keyframes fly {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(calc(var(--px) * 14), calc(var(--px) * -5)); }
+    50%  { transform: translate(calc(var(--px) * 22), calc(var(--px) * 3)); }
+    75%  { transform: translate(calc(var(--px) * 8), calc(var(--px) * 7)); }
+    100% { transform: translate(0, 0); }
+}
+
+.cat .tail-a { animation: swing-up 1.4s steps(1) infinite; }
+.cat .tail-b { opacity: 0; animation: swing-down 1.4s steps(1) infinite; }
+
+
+.drip {
+    width: var(--px); height: var(--px);
+    background: #9fd6ff;
+    animation: drip-fall 3s steps(15) infinite; animation-delay: var(--d);
+}
+@keyframes drip-fall {
+    0%, 40% { transform: translateY(0); opacity: 1; }
+    95%     { transform: translateY(calc(var(--px) * 24)); opacity: 1; }
+    100%    { transform: translateY(calc(var(--px) * 24)); opacity: 0; }
+}
+
+.mote {
+    width: var(--px); height: var(--px);
+    background: var(--c);
+    box-shadow: 0 0 calc(var(--px) * 2) var(--c);
+    animation: mote 7s steps(28) infinite; animation-delay: var(--d);
+}
+@keyframes mote {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    15%  { opacity: 1; }
+    50%  { transform: translate(calc(var(--px) * 4), calc(var(--px) * -8)); opacity: 0.8; }
+    85%  { opacity: 1; }
+    100% { transform: translate(calc(var(--px) * -2), calc(var(--px) * -16)); opacity: 0; }
+}
+
+
+.spark {
+    width: calc(var(--px) * 3); height: calc(var(--px) * 3);
+    margin-left: calc(var(--px) * -1);
+    background:
+        linear-gradient(#fff, #fff) center / var(--px) 100% no-repeat,
+        linear-gradient(#fff, #fff) center / 100% var(--px) no-repeat;
+    animation: twinkle 1.8s steps(2) infinite;
+}
+
+/* Torch and lantern flames: a pixel flame that flickers */
+.flame {
+    width: var(--px);
+    height: calc(var(--px) * 2);
+    background: linear-gradient(#ffe9a8 50%, #ff9a3c 50%);
+    animation: flame 0.7s steps(1) infinite; animation-delay: var(--d);
+}
+@keyframes flame {
+    0%   { transform: translateY(0); background: linear-gradient(#ffe9a8 50%, #ff9a3c 50%); }
+    30%  { transform: translateY(calc(var(--px) * -1)); background: linear-gradient(#ffd27a 50%, #ffb347 50%); }
+    55%  { transform: translateY(0); background: linear-gradient(#fff3c4 50%, #ff8a2a 50%); }
+    80%  { transform: translateY(calc(var(--px) * -1)); background: linear-gradient(#ffb347 50%, #ff7a26 50%); }
+}
+
+/* Lava pools: crust drifts slowly, bright veins run faster, waves roll along the top.
+   Each layer moves in whole art pixels so it stays crisp. */
+.pool .sp, .fall .sp { overflow: visible; }
+.lava-crust { animation: drift-32 14s steps(32) infinite; animation-delay: var(--d); }
+.lava-veins { animation: drift-24 4.5s steps(24) infinite; animation-delay: var(--d); }
+.lava-crest { animation: drift-8 1.6s steps(8) infinite; animation-delay: var(--d); }
+@keyframes drift-32 { to { transform: translateX(-32px); } }
+@keyframes drift-24 { to { transform: translateX(-24px); } }
+@keyframes drift-8  { to { transform: translateX(8px); } }
+
+/* Lavafalls: the core pours fast, the ragged edges a little slower */
+.fall-core { animation: pour-6 0.42s steps(6) infinite; animation-delay: var(--d); }
+.fall-edge { animation: pour-6 0.7s steps(6) infinite; animation-delay: var(--d); }
+@keyframes pour-6 { from { transform: translateY(-6px); } to { transform: translateY(0); } }
+.spray-a { animation: swing-up 0.36s steps(1) infinite; }
+.spray-b { opacity: 0; animation: swing-down 0.36s steps(1) infinite; }
+.bubble {
+    width: calc(var(--px) * 2); height: calc(var(--px) * 2);
+    background: #ffd27a;
+    box-shadow: 0 0 0 var(--px) #ff8a2a;
+    opacity: 0;
+    animation: bubble 3.2s steps(1) infinite; animation-delay: var(--d);
+}
+@keyframes bubble {
+    0%, 70% { opacity: 0; transform: translateY(0) scale(0.5); }
+    75%     { opacity: 1; transform: translateY(0) scale(0.6); }
+    82%     { opacity: 1; transform: translateY(calc(var(--px) * -1)) scale(1); }
+    90%     { opacity: 1; transform: translateY(calc(var(--px) * -2)) scale(1.3); box-shadow: 0 0 0 calc(var(--px) * 1.5) rgba(255, 138, 42, 0.5); }
+    92%, 100% { opacity: 0; }
+}
+/* ---------- end underground life ---------- */
+
+/* Embers rise off the lava at the very bottom */
+.embers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    pointer-events: none;
+}
+.ember {
+    position: absolute;
+    left: var(--x);
+    bottom: 120px;
+    width: 4px;
+    height: 4px;
+    background: #ffc04a;
+    opacity: 0;
+    animation: ember var(--t) steps(14) infinite;
+    animation-delay: var(--d);
+}
+@keyframes ember {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    60%  { transform: translate(10px, -110px); opacity: 0.8; background: #ff7a1f; }
+    100% { transform: translate(-4px, -170px); opacity: 0; }
 }
 
 /* ---------- Experience hook line ---------- */
@@ -934,6 +1091,7 @@ h3 {
     transition: transform 0.2s steps(3), filter 0.2s steps(3);
 }
 
+.item-thumb img { image-rendering: auto; }
 .item:hover .item-thumb img { transform: scale(1.04); }
 
 [data-theme="dark"] .item-thumb img { filter: brightness(0.85); }
@@ -1223,6 +1381,9 @@ h3 {
     inset: 0;
     z-index: -1;
     background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(3, 4, 14, 0.55) 100%);
+    /* fade out before the ground so the dirt meets the underground cleanly */
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 88%);
+    mask-image: linear-gradient(#000 55%, transparent 88%);
     pointer-events: none;
 }
 
