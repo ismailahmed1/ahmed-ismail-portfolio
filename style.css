@@ -1048,41 +1048,7 @@ h3 {
     }
 }
 
-/* ---------- Scenery: cabin, campfire, birds ---------- */
-
-/* Cabin */
-.cb-roof     { fill: #b5442e; }
-.cb-roof-lo  { fill: #8e3322; }
-.cb-chimney  { fill: #7d7884; }
-.cb-wall     { fill: #a0683f; }
-.cb-wall-lo  { fill: #7a4b2a; }
-.cb-door     { fill: #5a3820; }
-.cb-knob     { fill: #f2c14e; }
-.cb-window   { fill: #3d5a80; }
-
-[data-theme="dark"] .cb-roof    { fill: #6e2a1f; }
-[data-theme="dark"] .cb-roof-lo { fill: #521f17; }
-[data-theme="dark"] .cb-chimney { fill: #45414c; }
-[data-theme="dark"] .cb-wall    { fill: #5a3a24; }
-[data-theme="dark"] .cb-wall-lo { fill: #452c1b; }
-[data-theme="dark"] .cb-door    { fill: #2e1d11; }
-/* Lamp on inside at night */
-[data-theme="dark"] .cb-window  { fill: #ffcf5a; filter: drop-shadow(0 0 1.5px #ffb347); }
-
-/* Chimney smoke: puffs rise and fade, one after another */
-.smoke {
-    fill: #e8eef4;
-    opacity: 0;
-    animation: smoke 3.6s steps(6) infinite;
-}
-.smoke-2 { animation-delay: -1.2s; }
-.smoke-3 { animation-delay: -2.4s; }
-[data-theme="dark"] .smoke { fill: #8f95ad; }
-
-@keyframes smoke {
-    0%   { opacity: 0.85; transform: translate(0, 0); }
-    100% { opacity: 0;    transform: translate(3px, -9px); }
-}
+/* ---------- Scenery: treehouses, pond, campfire, birds, fireflies ---------- */
 
 /* Campfire */
 .fire-y    { fill: #ffd34a; }
@@ -1103,6 +1069,161 @@ h3 {
 @keyframes glow {
     0%, 100% { opacity: 1; }
     50%      { opacity: 0.75; }
+}
+
+/* Treehouse frames on the left and right edges */
+.frame {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+/* Width follows the hero's height, so the art is never cropped sideways */
+.frame-left  { left: 0;  width: auto; aspect-ratio: 48 / 140; }
+.frame-right { right: 0; width: auto; aspect-ratio: 66 / 140; }
+
+@media (max-width: 1000px) {
+    .frame { display: none; }
+}
+
+.f-leaf        { fill: #3f8f3a; }
+.f-leaf-dk     { fill: #2f712d; }
+.f-leaf-hi     { fill: #5fae48; }
+.f-bark        { fill: #7a4b2a; }
+.f-bark-dk     { fill: #5e3a20; }
+.f-wood        { fill: #a0683f; }
+.f-wood-dk     { fill: #7a4b2a; }
+.f-roof        { fill: #6e4430; }
+.f-roof-dk     { fill: #57351f; }
+.f-glass       { fill: #3d5a80; }
+.f-vine        { fill: #3a7d34; }
+.f-vine-leaf   { fill: #5fae48; }
+.f-lamp-frame  { fill: #3b2a20; }
+.f-lamp        { fill: #8a7550; }
+.f-flower-pink { fill: #ff8fb8; }
+.f-flower-blue { fill: #8fc3ff; }
+.f-mush        { fill: #d9463a; }
+.f-mush-stem   { fill: #f3e8cf; }
+.pond          { fill: #4f9be0; }
+.pond-hi       { fill: #b6defa; }
+
+[data-theme="dark"] .f-leaf        { fill: #1d4a2e; }
+[data-theme="dark"] .f-leaf-dk     { fill: #163a24; }
+[data-theme="dark"] .f-leaf-hi     { fill: #285e39; }
+[data-theme="dark"] .f-bark        { fill: #3b281b; }
+[data-theme="dark"] .f-bark-dk     { fill: #2a1c13; }
+[data-theme="dark"] .f-wood        { fill: #5a3a24; }
+[data-theme="dark"] .f-wood-dk     { fill: #452c1b; }
+[data-theme="dark"] .f-roof        { fill: #3d2618; }
+[data-theme="dark"] .f-roof-dk     { fill: #2e1c11; }
+[data-theme="dark"] .f-vine        { fill: #1f4a2c; }
+[data-theme="dark"] .f-vine-leaf   { fill: #2c6a3c; }
+[data-theme="dark"] .f-lamp-frame  { fill: #1e1510; }
+[data-theme="dark"] .f-flower-pink { fill: #b9668a; }
+[data-theme="dark"] .f-flower-blue { fill: #5d84b3; }
+[data-theme="dark"] .f-mush        { fill: #8e2e26; }
+[data-theme="dark"] .f-mush-stem   { fill: #a89c86; }
+[data-theme="dark"] .pond          { fill: #1d3f6e; }
+[data-theme="dark"] .pond-hi       { fill: #6f8fc8; }
+
+/* Lamps and windows light up at night, with a soft stepped glow */
+[data-theme="dark"] .f-glass,
+[data-theme="dark"] .f-lamp { fill: #ffcf5a; }
+[data-theme="dark"] .f-lamp { animation: lamp 2.4s steps(2) infinite; }
+
+.f-glow { fill: #ffb347; opacity: 0; }
+[data-theme="dark"] .f-glow { opacity: 1; }
+
+@keyframes lamp {
+    0%, 100% { fill: #ffcf5a; }
+    50%      { fill: #ffe08a; }
+}
+
+/* Fireflies: night only, slow drift and blink */
+.fireflies {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+[data-theme="dark"] .fireflies { opacity: 1; }
+
+.firefly {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 4px;
+    height: 4px;
+    background: #f4ff8a;
+    box-shadow: 0 0 6px 2px rgba(220, 255, 120, 0.45);
+    animation: firefly 6s steps(12) infinite;
+    animation-delay: var(--d);
+}
+
+@keyframes firefly {
+    0%   { transform: translate(0, 0);      opacity: 0.2; }
+    25%  { transform: translate(14px, -10px); opacity: 1; }
+    50%  { transform: translate(6px, -22px);  opacity: 0.3; }
+    75%  { transform: translate(-10px, -12px); opacity: 0.9; }
+    100% { transform: translate(0, 0);      opacity: 0.2; }
+}
+
+/* Stars twinkle at night; a shooting star crosses now and then */
+[data-theme="dark"] .s-star:nth-of-type(4n)  { animation: twinkle 3s steps(2) infinite; }
+[data-theme="dark"] .s-star:nth-of-type(7n)  { animation: twinkle 4.4s steps(2) infinite -1.5s; }
+[data-theme="dark"] .s-star:nth-of-type(11n) { animation: twinkle 2.2s steps(2) infinite -0.8s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+}
+
+.shooting-star {
+    position: absolute;
+    top: 9%;
+    left: 22%;
+    z-index: -1;
+    width: 72px;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
+    opacity: 0;
+    transform: rotate(-24deg);
+    pointer-events: none;
+}
+[data-theme="dark"] .shooting-star { animation: shoot 11s linear infinite 3s; }
+
+@keyframes shoot {
+    0%       { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+    1%       { opacity: 1; }
+    7%       { opacity: 0; transform: translate(260px, -116px) rotate(-24deg); }
+    100%     { opacity: 0; transform: translate(260px, -116px) rotate(-24deg); }
+}
+
+/* Big glowing moon at night: larger, with a stepped halo */
+.celestial { transform-origin: top right; }
+[data-theme="dark"] .celestial { transform: scale(1.35); }
+[data-theme="dark"] .celestial:hover { transform: scale(1.35) translateY(-3px); }
+[data-theme="dark"] .celestial::before {
+    content: "";
+    position: absolute;
+    inset: -45%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214, 236, 255, 0.2) 0 40%, rgba(214, 236, 255, 0.1) 40% 56%, rgba(214, 236, 255, 0.05) 56% 70%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Night vignette: darker edges, like looking out from a hollow */
+[data-theme="dark"] .surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(3, 4, 14, 0.55) 100%);
+    pointer-events: none;
 }
 
 /* Birds: day only, flapping in two frames while they drift with the clouds */
@@ -1142,5 +1263,5 @@ h3 {
     .bird.b1 { transform: translateX(30vw); }
     .bird.b2 { transform: translateX(33vw); }
     .bird.b3 { transform: translateX(27vw); }
-    .smoke-1 { opacity: 0.6; }
+    .firefly { opacity: 0.8; }
 }
