@@ -587,6 +587,9 @@ h3 {
 
 [data-theme="dark"] .job-logo { filter: brightness(0.9); }
 
+/* Dark marks (Carleton) keep a white tile so they stay visible at night */
+.job-logo--light { background: #fff; }
+
 .job-org {
     grid-column: 2;
     font-family: "Pixelify Sans", sans-serif;
@@ -880,10 +883,10 @@ h3 {
 .job-hook {
     grid-column: 2 / -1;
     font-size: 0.88rem;
+    font-weight: 500;
     color: var(--text);
 }
 
-.job details[open] .job-hook { display: none; }
 
 /* ---------- Project thumbnails ---------- */
 
