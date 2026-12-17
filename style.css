@@ -840,33 +840,46 @@ h3 {
 
 /* ---------- Hero character ---------- */
 
-.ch-hair   { fill: #2a1a12; }
-.ch-skin   { fill: #c68a5e; }
-.ch-eye    { fill: #1a1208; }
-.ch-top    { fill: #3563b8; }
-.ch-top-lo { fill: #284c8f; }
-.ch-legs   { fill: #3a3340; }
-.ch-shoe   { fill: #1d1a20; }
-.ch-pick   { fill: #9aa3ad; }
-.ch-handle { fill: #8b5a2b; }
+.ch-hair    { fill: #1f1512; }
+.ch-hair-hi { fill: #4a3226; }
+.ch-skin    { fill: #dba47c; }
+.ch-stubble { fill: #b08060; }
+.ch-eye     { fill: #1a1208; }
+.ch-frame   { fill: #18161a; }
+.ch-lens    { fill: #ecbe9a; }
+.ch-mouth   { fill: #faf6f0; }
+.ch-tee     { fill: #2e3a68; }
+.ch-tee-lo  { fill: #202848; }
+.ch-legs    { fill: #3a3340; }
+.ch-shoe    { fill: #1d1a20; }
+.ch-pick    { fill: #9aa3ad; }
+.ch-pick-lo { fill: #6e7680; }
+.ch-handle  { fill: #8b5a2b; }
+.ch-chip    { fill: var(--gold); }
 
-.ch-chip   { fill: var(--gold); }
-
-/* The character stands on the "What I'm up to" panel and mines it:
-   two frames, pickaxe up then down, swapped in hard steps */
+/* The character stands on the "What I'm up to" panel and mines it.
+   Four frames swapped in hard steps: raise, swing, strike, chips fly. */
 .miner {
     position: absolute;
-    left: 1.25rem;
+    left: calc(1.25rem - 12px);
     bottom: calc(100% + 3px);
-    width: 64px;
-    height: 56px;
+    width: 88px;
+    height: 64px;
     image-rendering: pixelated;
     pointer-events: none;
 }
 
-.miner-up   { animation: swing-up 0.9s steps(1) infinite; }
-.miner-down { opacity: 0; animation: swing-down 0.9s steps(1) infinite; }
+.mf { opacity: 0; animation: 1.15s steps(1) infinite; }
+.mf0 { animation-name: mf0; }
+.mf1 { animation-name: mf1; }
+.mf2 { animation-name: mf2; }
+.mf3 { animation-name: mf3; }
+@keyframes mf0 { 0%, 44.9% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes mf1 { 0%, 44.9% { opacity: 0; } 45%, 54.9% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes mf2 { 0%, 54.9% { opacity: 0; } 55%, 69.9% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes mf3 { 0%, 69.9% { opacity: 0; } 70%, 100% { opacity: 1; } }
 
+/* swing-up / swing-down: generic two-frame flip used by other sprites */
 @keyframes swing-up {
     0%, 55%   { opacity: 1; }
     56%, 100% { opacity: 0; }
@@ -1450,4 +1463,5 @@ h3 {
     .bird.b2 { transform: translateX(33vw); }
     .bird.b3 { transform: translateX(27vw); }
     .firefly { opacity: 0.8; }
+    .mf0 { opacity: 1; }
 }
